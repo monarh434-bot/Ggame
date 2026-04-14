@@ -1,108 +1,49 @@
 html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #111;
-  color: white;
-  font-family: Arial, sans-serif;
-  touch-action: none;
-  overscroll-behavior: none;
-  user-select: none;
-  -webkit-user-select: none;
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #111; color: white; font-family: -apple-system, Arial, sans-serif;
+  touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none;
 }
 body { position: fixed; inset: 0; }
-canvas {
-  display: block;
-  width: 100vw;
-  height: 100vh;
-  touch-action: none;
-  -webkit-touch-callout: none;
-}
-#overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-}
-#joinBox, #hud, #topbar, #chatBox, #controls {
-  pointer-events: auto;
-}
-.hidden, #joinBox.hidden, #hud.hidden {
-  display: none !important;
-}
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+#overlay { position: fixed; inset: 0; pointer-events: none; }
+#joinBox, #hud, #topbar, #chatBox, #joystickWrap, #actionHint, #statsBox { pointer-events: auto; }
+.hidden, #joinBox.hidden, #hud.hidden, #chatBox.hidden { display: none !important; }
 #joinBox {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 10px;
-  background: rgba(0,0,0,.45);
-  z-index: 50;
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px;
+  background: rgba(0,0,0,.42); z-index: 50;
 }
 #joinBox input, #chatInput {
-  padding: 12px;
-  width: min(75vw, 280px);
-  border: 0;
-  border-radius: 12px;
+  padding: 12px 14px; width: min(78vw, 320px); border: 0; border-radius: 14px; font-size: 16px;
 }
-button {
-  border: 0;
-  border-radius: 999px;
-}
-#joinBtn, #sendBtn, #placeBtn, #removeBtn {
-  padding: 12px 18px;
-}
+button { border: 0; border-radius: 999px; padding: 10px 14px; font-size: 15px; }
 #topbar {
-  position: absolute;
-  top: max(10px, env(safe-area-inset-top));
-  left: 10px;
-  right: 10px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
+  position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
 }
-#status {
-  background: rgba(0,0,0,.35);
-  padding: 8px 12px;
-  border-radius: 12px;
-}
+#status { background: rgba(0,0,0,.35); padding: 8px 12px; border-radius: 12px; }
 #chatBox {
-  position: absolute;
-  right: 10px;
-  top: 58px;
-  width: min(62vw, 300px);
-  background: rgba(0,0,0,.45);
-  padding: 8px;
-  border-radius: 14px;
+  position: absolute; right: 10px; top: 74px; width: min(72vw, 360px);
+  background: rgba(0,0,0,.50); padding: 10px; border-radius: 16px; backdrop-filter: blur(6px);
 }
-#log {
-  height: 120px;
-  overflow-y: auto;
-  margin-bottom: 8px;
-  font-size: 13px;
+#statsBox {
+  position: absolute; left: 10px; top: 74px; width: min(62vw, 300px);
+  background: rgba(0,0,0,.42); padding: 10px; border-radius: 16px; font-size: 13px; line-height: 1.4;
 }
-.chatRow {
-  display: flex;
-  gap: 6px;
+#log { height: 170px; overflow-y: auto; margin-bottom: 8px; font-size: 13px; line-height: 1.35; }
+.chatRow { display: flex; gap: 6px; }
+#chatInput { flex: 1; width: auto; }
+.hint { margin-top: 8px; font-size: 12px; opacity: .9; }
+#joystickWrap { position: absolute; left: 14px; bottom: max(18px, env(safe-area-inset-bottom)); width: 140px; height: 140px; }
+#joystickBase {
+  width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,.14);
+  position: relative; border: 1px solid rgba(255,255,255,.15);
 }
-#chatInput {
-  flex: 1;
-  width: auto;
+#joystickKnob {
+  position: absolute; left: 40px; top: 40px; width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(255,255,255,.72);
 }
-#controls {
-  position: absolute;
-  left: 14px;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  display: grid;
-  gap: 8px;
-}
-#controls .row {
-  display: flex;
-  gap: 8px;
-}
-#controls button {
-  width: 58px;
-  height: 58px;
+#actionHint {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: max(20px, env(safe-area-inset-bottom)); background: rgba(0,0,0,.35);
+  padding: 8px 12px; border-radius: 12px; font-size: 12px;
 }

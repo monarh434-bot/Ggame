@@ -1,47 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang='ru'>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Voxel AI World</title>
-  <link rel="stylesheet" href="/static/style.css" />
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover' />
+  <title>Мир ИИ Кубов v4</title>
+  <link rel='stylesheet' href='/static/style.css' />
 </head>
 <body>
-  <div id="overlay">
-    <div id="joinBox">
-      <h1>Voxel AI World</h1>
-      <input id="nickname" value="Builder" placeholder="Nickname" />
-      <button id="joinBtn">Join World</button>
-      <p>Drag on the world to rotate camera</p>
+  <div id='overlay'>
+    <div id='joinBox'>
+      <h1>Мир ИИ Кубов v4</h1>
+      <input id='nickname' value='Игрок' placeholder='Ваш ник' />
+      <button id='joinBtn'>Войти в мир</button>
+      <p>Свайп по экрану вращает камеру</p>
     </div>
 
-    <div id="hud" class="hidden">
-      <div id="topbar">
-        <span id="status">Connecting...</span>
-        <button id="placeBtn">Place</button>
-        <button id="removeBtn">Remove</button>
+    <div id='hud' class='hidden'>
+      <div id='topbar'>
+        <span id='status'>Подключение...</span>
+        <button id='chatToggleBtn'>Скрыть чат</button>
+        <button id='placeBtn'>Поставить</button>
+        <button id='removeBtn'>Убрать</button>
+        <button id='jumpBtn'>Прыжок</button>
       </div>
 
-      <div id="chatBox">
-        <div id="log"></div>
-        <div class="chatRow">
-          <input id="chatInput" placeholder="Say something..." />
-          <button id="sendBtn">Send</button>
+      <div id='chatBox'>
+        <div id='log'></div>
+        <div class='chatRow'>
+          <input id='chatInput' placeholder='Напишите ИИ по-русски...' />
+          <button id='sendBtn'>Отправить</button>
         </div>
+        <div class='hint'>Примеры: построй башню, сделай уютнее, мало ресурсов, тесно, сам реши что делать.</div>
       </div>
 
-      <div id="controls">
-        <button data-move="forward">↑</button>
-        <div class="row">
-          <button data-move="left">←</button>
-          <button data-move="back">↓</button>
-          <button data-move="right">→</button>
-        </div>
+      <div id='statsBox'>
+        <div id='aiMood'>Настроение ИИ: ...</div>
+        <div id='aiTask'>Задача ИИ: ...</div>
+        <div id='aiStrategy'>Стратегия ИИ: ...</div>
+        <div id='aiInventory'>Запасы ИИ: ...</div>
       </div>
+
+      <div id='joystickWrap'><div id='joystickBase'><div id='joystickKnob'></div></div></div>
+      <div id='actionHint'>Красный шарик — оболочка ИИ. Он помнит игроков и развивает мир.</div>
     </div>
   </div>
 
-  <canvas id="game"></canvas>
-  <script type="module" src="/static/app.js"></script>
+  <canvas id='game'></canvas>
+  <script type='module' src='/static/app.js'></script>
 </body>
 </html>
